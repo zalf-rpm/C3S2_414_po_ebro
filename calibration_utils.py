@@ -8,18 +8,32 @@ def update_parameter_values(ps, params):
         else:
             base_name = sampled_name
             position_in_array = None
-        
-        # check whether sampled value is a scaling factor
-        is_factor = base_name.endswith("Factor")
-        pname = base_name.removesuffix("Factor")
 
-        # parameter group (species, cultivar)
-        if pname in ps["species"]:
+        # 1. exact match
+        if base_name in ps["species"]:
+            pname = base_name
             ptype = "species"
-        elif pname in ps["cultivar"]:
+            is_factor = False
+        elif base_name in ps["cultivar"]:
+            pname = base_name
             ptype = "cultivar"
+            is_factor = False
+        # 2. if no exact match, check whether sampled value is a scaling factor
+        elif base_name.endswith("Factor"):
+            candidate = base_name.removesuffix("Factor")
+
+            if candidate in ps["species"]:
+                pname = candidate
+                ptype = "species"
+                is_factor = True
+            elif candidate in ps["cultivar"]:
+                pname = candidate
+                ptype = "cultivar"
+                is_factor = True
+            else:
+                raise KeyError(f"Unknown parameter: {sampled_name}")
         else:
-            continue
+            raise KeyError(f"Unknown parameter: {sampled_name}")
 
         # check if the parameter is [data, unit] or [data]
         param_all = ps[ptype][pname]
