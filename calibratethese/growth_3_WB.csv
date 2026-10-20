@@ -1,0 +1,3 @@
+name,position in array,low,high,step,optguess,minbound,maxbound,derived params
+SpecificLeafAreaFactor,,0.7,1.3,,,,,
+MaxAssimilationRate,,25,45,,,,,

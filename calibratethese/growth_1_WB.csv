@@ -1,4 +1,2 @@
 name,position in array,low,high,step,optguess,minbound,maxbound,derived params
-SpecificLeafAreaFactor,,0.5,1.5,,,,,
-CropSpecificMaxRootingDepth,,0.8,2.0,,,,,
-MaxAssimilationRateFactor,,0.5,1.5,,,,,
+SpecificLeafAreaFactor,,0.7,1.3,,,,,
