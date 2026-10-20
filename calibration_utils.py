@@ -1,3 +1,13 @@
+PARAMETER_BOUNDS = {
+    "DroughtStressThreshold": (0.0, 1.0),
+}
+def constrain_value(pname, value):
+    if pname not in PARAMETER_BOUNDS:
+        return value
+
+    lower, upper = PARAMETER_BOUNDS[pname]
+    return max(lower, min(upper, value))
+
 def update_parameter_values(ps, params):
     for sampled_name, sampled_value in params.items():
         # separate array index
@@ -46,9 +56,11 @@ def update_parameter_values(ps, params):
         # explicitly specificed position in array
         if position_in_array is not None:
             if is_factor:
-                param_val[position_in_array] *= sampled_value
+                new_value = param_val[position_in_array] * sampled_value
             else:
-                param_val[position_in_array] = sampled_value
+                new_value = sampled_value
+
+            param_val[position_in_array] = constrain_value(pname, new_value)
         else:
             # default target positions
             if pname == "VernalisationRequirement":
@@ -66,14 +78,18 @@ def update_parameter_values(ps, params):
             if indices is not None:
                 for index in indices:
                     if is_factor:
-                        param_val[index] *= sampled_value
+                        new_value = param_val[index] * sampled_value
                     else:
-                        param_val[index] = sampled_value
+                        new_value = sampled_value
+
+                    param_val[index] = constrain_value(pname, new_value)
             else:
                 if is_factor:
-                    param_val *= sampled_value
+                    new_value = param_val * sampled_value
                 else:
-                    param_val = sampled_value
+                    new_value = sampled_value
+
+                param_val = constrain_value(pname, new_value)
 
                 # param_val is a scalar copy, so assign it back to the original parameter structure
                 if has_unit:
