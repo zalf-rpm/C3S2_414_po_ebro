@@ -83,7 +83,10 @@
 						"max-%-asw": 150.0,
 						"max-3d-precip-sum": 2,
 						"max-curr-day-precip": 0.1,
-						"harvest-time": "maturity"
+						"harvest-time": "maturity",
+						"leaf": {"export": 100},
+						"shoot": {"export": 100},
+						"fruit": {"export": 100}
 					}
 				]
 			}
@@ -162,6 +165,7 @@
 	"cropRotation": ["ref", "cropRotationTemplates", "from_sim_setups_calibration.csv"],
 	"CropParameters": {
 		"=": ["include-from-file", "general/crop.json"],
+		"TimeUnderAnoxiaThreshold": [300, 300, 300, 300, 300, 300],
 		"__enable_vernalisation_factor_fix__": true
 	}
 }

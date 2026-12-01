@@ -49,7 +49,7 @@
 		]
 	},
 
-	"UseSecondaryYields": true,
+	"UseSecondaryYields": false,
 	"NitrogenResponseOn": true,
 	"WaterDeficitResponseOn": true,
 	"EmergenceMoistureControlOn": false,
