@@ -51,7 +51,10 @@
 						"max-%-asw": 150.0,
 						"max-3d-precip-sum": 2,
 						"max-curr-day-precip": 0.1,
-						"harvest-time": "maturity"
+						"harvest-time": "maturity",
+						"leaf": {"export": 100},
+						"shoot": {"export": 100},
+						"fruit": {"export": 100}
 					}
 				]
 			}
@@ -124,7 +127,10 @@
 						"max-%-asw": 150.0,
 						"max-3d-precip-sum": 2,
 						"max-curr-day-precip": 0.1,
-						"harvest-time": "maturity"
+						"harvest-time": "maturity",
+						"leaf": {"export": 100},
+						"shoot": {"export": 100},
+						"fruit": {"export": 100}
 					}
 				]
 			}
@@ -156,7 +162,10 @@
 						"max-%-asw": 150.0,
 						"max-3d-precip-sum": 2,
 						"max-curr-day-precip": 0.1,
-						"harvest-time": "maturity"
+						"harvest-time": "maturity",
+						"leaf": {"export": 100},
+						"shoot": {"export": 100},
+						"fruit": {"export": 100}
 					}
 				]
 			}
